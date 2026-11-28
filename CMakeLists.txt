@@ -869,7 +869,7 @@ if(${BUILD_TESTING})
 if(${USE_CXX})
 #set(CMAKE_CTEST_ARGUMENTS "-V")
 if(${USE_DOCTEST})
-file(GLOB TESTSRCS CONFIGURE_DEPENDS src/tests/*.cpp src/compat/*.c)
+file(GLOB TESTSRCS CONFIGURE_DEPENDS src/tests/*.cpp src/compat/*.c src/lib/egcpool.c)
 add_executable(notcurses-tester ${TESTSRCS})
 target_include_directories(notcurses-tester
   BEFORE
