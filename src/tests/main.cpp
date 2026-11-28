@@ -37,7 +37,7 @@ auto find_data(const char* datum) -> uniqptr<char> {
 }
 
 auto is_test_tty() -> bool {
-  int fd = open("/dev/tty", O_RDWR);
+  int fd = open("/dev/tty", O_RDWR|O_CLOEXEC);
   if(fd < 0){
     return false;
   }
