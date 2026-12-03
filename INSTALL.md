@@ -39,6 +39,16 @@ RPM Fusion), you might want to use FFmpeg rather than OpenImageIO. If you don't
 want to generate QR codes, you can omit 'libqrcodegen-devel'. `zlib-devel` can
 substitute for `libdeflate-devel`; build with `-DUSE_DEFLATE=off` in this case.
 
+### openSUSE
+
+Install build dependencies:
+
+`zypper install cmake doctest-devel ffmpeg-7-libavdevice-devel libdeflate-devel gpm-devel ncurses-devel QR-Code-generator-devel ffmpeg-7-libswscale-devel libunistring-devel pandoc pkg-config`
+
+If you want to build the Python wrappers, you'll also need:
+
+`zypper install python3-cffi python3-devel python3-setuptools`
+
 ### FreeBSD / DragonFly BSD
 
 Install build dependencies:
