@@ -38,7 +38,7 @@ if environ.get('LDFLAGS') is None:
 
 setup(
     name="notcurses",
-    version="3.0.17",
+    version="3.0.18",
     packages=['notcurses'],
     ext_modules=[
         Extension(

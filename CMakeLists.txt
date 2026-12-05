@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21.0)
-project(notcurses VERSION 3.0.17
+project(notcurses VERSION 3.0.18
   DESCRIPTION "Blingful UI for modern terminal emulators"
   HOMEPAGE_URL "https://nick-black.com/dankwiki/index.php/notcurses"
   LANGUAGES C)

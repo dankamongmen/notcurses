@@ -1,6 +1,6 @@
 % notcurses_visual(3)
 % nick black <nickblack@linux.com>
-% v3.0.17
+% v3.0.18
 
 # NAME
 notcurses_visual - notcurses multimedia

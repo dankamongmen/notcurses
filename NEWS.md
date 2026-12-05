@@ -1,6 +1,9 @@
 This document attempts to list user-visible changes and any major internal
 rearrangements of Notcurses.
 
+* 3.0.18 (2026-12-05)
+  * Bugfix release.
+
 * 3.0.17 (2025-10-28)
   * Fix build problems on Windows and Mac OSX.
 

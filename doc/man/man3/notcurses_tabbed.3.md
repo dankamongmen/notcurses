@@ -1,5 +1,5 @@
 % notcurses_tabbed(3)
-% v3.0.17
+% v3.0.18
 
 # NAME
 

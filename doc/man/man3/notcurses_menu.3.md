@@ -1,6 +1,6 @@
 % notcurses_menu(3)
 % nick black <nickblack@linux.com>
-% v3.0.17
+% v3.0.18
 
 # NAME
 

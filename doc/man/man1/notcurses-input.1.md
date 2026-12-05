@@ -1,6 +1,6 @@
 % notcurses-input(1)
 % nick black <nickblack@linux.com>
-% v3.0.17
+% v3.0.18
 
 # NAME
 
