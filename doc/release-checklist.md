@@ -50,7 +50,7 @@
 ### Fedora
 
 * In pagure/notcurses rawhide:
-  * Update notcurses.spec, bump version, add changelog entry
+  * Update notcurses.spec, bump version
   * clear out any old ersatz detritus
   * spectool -g notcurses.spec
   * fedpkg upload *.xz *.asc
