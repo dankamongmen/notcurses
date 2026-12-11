@@ -17,6 +17,49 @@ TEST_CASE("Blit") {
     CHECK(0 == strcmp("ascii", notcurses_str_blitter(NCBLIT_1x1)));
   }
 
+  SUBCASE("RgbPacked") {
+    unsigned char rgb[] = "\x88\x77\x66\x55\x44\x33\x22\x11\x00\x99\xaa\xbb";
+    struct ncplane_options nopts = {
+      .y = 0,
+      .x = 0,
+      .rows = 2,
+      .cols = 2,
+      .userptr = nullptr,
+      .name = nullptr,
+      .resizecb = nullptr,
+      .flags = 0,
+      .margin_b = 0, .margin_r = 0,
+    };
+    auto ncp = ncplane_create(n_, &nopts);
+    REQUIRE(nullptr != ncp);
+    struct ncvisual_options vopts{};
+    vopts.n = ncp;
+    vopts.leny = 2;
+    vopts.lenx = 2;
+    vopts.blitter = NCBLIT_1x1;
+    int32_t rows = 2;
+    int32_t cols = 2;
+    int32_t bytes_per_pixel = 3;
+    int32_t row_stride = cols * bytes_per_pixel;
+    int32_t alpha = 0xff;
+    ncblit_rgb_packed(rgb, row_stride, &vopts, alpha);
+    for(int y = 0 ; y < 2 ; ++y){
+      for(int x = 0 ; x < 2 ; ++x){
+        uint16_t stylemask;
+        uint64_t channels;
+        auto egc = ncplane_at_yx(ncp, y, x, &stylemask, &channels);
+        CHECK(0 == strcmp(" ", egc));
+        free(egc);
+        CHECK(0 == stylemask);
+        int32_t pixel_src_idx = y*row_stride + x * bytes_per_pixel;
+        CHECK(rgb[pixel_src_idx] == ncchannel_r(channels));
+        CHECK(rgb[pixel_src_idx + 1] == ncchannel_g(channels));
+        CHECK(rgb[pixel_src_idx + 2] == ncchannel_b(channels));
+      }
+    }
+    ncplane_destroy(ncp);
+  }
+
   SUBCASE("BgraToRgba") {
     const uint32_t data[8] = {
       // bgra (BE): RGBA bgra (LE): ABGR
