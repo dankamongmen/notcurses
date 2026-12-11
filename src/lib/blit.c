@@ -1428,6 +1428,10 @@ int ncblit_rgb_loose(const void* data, int linesize,
   if(vopts->leny <= 0 || vopts->lenx <= 0){
     return -1;
   }
+  if(vopts->n == NULL){
+    logerror("prohibited null plane");
+    return -1;
+  }
   void* rdata = rgb_loose_to_rgba(data, vopts->leny, &linesize, vopts->lenx, alpha);
   if(rdata == NULL){
     return -1;
@@ -1440,6 +1444,10 @@ int ncblit_rgb_loose(const void* data, int linesize,
 int ncblit_rgb_packed(const void* data, int linesize,
                       const struct ncvisual_options* vopts, int alpha){
   if(vopts->leny <= 0 || vopts->lenx <= 0){
+    return -1;
+  }
+  if(vopts->n == NULL){
+    logerror("prohibited null plane");
     return -1;
   }
   void* rdata = rgb_packed_to_rgba(data, vopts->leny, &linesize, vopts->lenx, alpha);
