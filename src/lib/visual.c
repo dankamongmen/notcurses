@@ -491,7 +491,7 @@ void* rgb_packed_to_rgba(const void* data, int rows, int* rowstride, int cols, i
   if(ret){
     for(int y = 0 ; y < rows ; ++y){
       for(int x = 0 ; x < cols ; ++x){
-        const unsigned char* src = (const unsigned char*)data + *rowstride * y + x;
+        const unsigned char* src = (const unsigned char*)data + *rowstride * y + x * 3;
         uint32_t* dst = ret + cols * y + x;
         *dst = 0; // kill scan-build warning about using uninitialized value below
         ncpixel_set_a(dst, alpha);
