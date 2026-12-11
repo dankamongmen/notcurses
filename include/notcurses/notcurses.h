@@ -3575,7 +3575,8 @@ API int ncblit_bgrx(const void* data, int linesize,
                     const struct ncvisual_options* vopts)
   __attribute__ ((nonnull (1, 3)));
 
-// Supply an alpha value [0..255] to be applied throughout.
+// Supply an alpha value [0..255] to be applied throughout. linesize must be
+// a multiple of 3 for this RGB data.
 API int ncblit_rgb_packed(const void* data, int linesize,
                           const struct ncvisual_options* vopts, int alpha)
   __attribute__ ((nonnull (1, 3)));

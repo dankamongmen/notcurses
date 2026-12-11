@@ -458,11 +458,29 @@ int ncvisual_geom(const notcurses* nc, const ncvisual* n,
                              &disppxy, &disppxx, &outy, &outx, &placey, &placex);
 }
 
-void* rgb_loose_to_rgba(const void* data, int rows, int* rowstride, int cols, int alpha){
-  if(*rowstride % 4){ // must be a multiple of 4 bytes
-    return NULL;
+static inline bool
+check_to_rgba_params(int rows, int cols, int rowstride, int pixelb){
+  if(rows <= 0 || cols <= 0){
+    logerror("invalid lengths %u %u", rows, cols);
+    return false;
   }
-  if(*rowstride < cols * 4){
+  // must be a multiple of 4 bytes since we divide by sizeof(uint32_t). we
+  // needn't technically enforce this (we could use char-based pointer
+  // arithmetic below).
+  if(rowstride % pixelb){
+    logerror("rowstride %u not a multiple of pixelb %u", rowstride, pixelb);
+    return false;
+  }
+  if(rowstride < cols * pixelb){
+    logerror("rowstride %u too small for %u %ub pixels", rowstride, cols, pixelb);
+    return false;
+  }
+  return true;
+}
+
+void* rgb_loose_to_rgba(const void* data, int rows, int* rowstride, int cols, int alpha){
+
+  if(!check_to_rgba_params(rows, cols, *rowstride, 4)){
     return NULL;
   }
   uint32_t* ret = malloc(4 * cols * rows);
@@ -484,7 +502,7 @@ void* rgb_loose_to_rgba(const void* data, int rows, int* rowstride, int cols, in
 }
 
 void* rgb_packed_to_rgba(const void* data, int rows, int* rowstride, int cols, int alpha){
-  if(*rowstride < cols * 3){
+  if(!check_to_rgba_params(rows, cols, *rowstride, 3)){
     return NULL;
   }
   uint32_t* ret = malloc(4 * cols * rows);
@@ -506,10 +524,7 @@ void* rgb_packed_to_rgba(const void* data, int rows, int* rowstride, int cols, i
 }
 
 void* bgra_to_rgba(const void* data, int rows, int* rowstride, int cols, int alpha){
-  if(*rowstride % 4){ // must be a multiple of 4 bytes
-    return NULL;
-  }
-  if(*rowstride < cols * 4){
+  if(!check_to_rgba_params(rows, cols, *rowstride, 4)){
     return NULL;
   }
   uint32_t* ret = malloc(4 * cols * rows);

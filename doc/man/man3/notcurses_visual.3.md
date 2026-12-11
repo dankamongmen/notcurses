@@ -159,6 +159,8 @@ resulting plane will be ceil(**rows**/2) rows, and **cols** columns.
 **ncvisual_from_rgb_packed** performs the same using 3-byte RGB source data.
 **ncvisual_from_rgb_loose** uses 4-byte RGBx source data. Both will fill in
 the alpha component of every target pixel with the specified **alpha**.
+**linesize** must be a multiple of the pixel size in bytes, and large enough
+to contain **cols** pixels.
 
 **ncvisual_from_palidx** requires a ***palette*** of at least ***palsize***
 **ncchannel**s. Pixels are ***pstride*** bytes each, arranged as ***cols*** pixels
