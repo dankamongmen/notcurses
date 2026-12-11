@@ -3567,23 +3567,24 @@ API int ncvisual_stream(struct notcurses* nc, struct ncvisual* ncv,
 // -1 on error.
 API int ncblit_rgba(const void* data, int linesize,
                     const struct ncvisual_options* vopts)
-  __attribute__ ((nonnull (1)));
+  __attribute__ ((nonnull (1, 3)));
 
-// Same as ncblit_rgba(), but for BGRx.
+// Same as ncblit_rgba(), but for BGRx. linesize must be a multiple of 4
+// for this BGRx data.
 API int ncblit_bgrx(const void* data, int linesize,
                     const struct ncvisual_options* vopts)
-  __attribute__ ((nonnull (1)));
+  __attribute__ ((nonnull (1, 3)));
 
 // Supply an alpha value [0..255] to be applied throughout.
 API int ncblit_rgb_packed(const void* data, int linesize,
                           const struct ncvisual_options* vopts, int alpha)
-  __attribute__ ((nonnull (1)));
+  __attribute__ ((nonnull (1, 3)));
 
 // Supply an alpha value [0..255] to be applied throughout. linesize must be
 // a multiple of 4 for this RGBx data.
 API int ncblit_rgb_loose(const void* data, int linesize,
                          const struct ncvisual_options* vopts, int alpha)
-  __attribute__ ((nonnull (1)));
+  __attribute__ ((nonnull (1, 3)));
 
 // The ncpixel API facilitates direct management of the pixels within an
 // ncvisual (ncvisuals keep a backing store of 32-bit RGBA pixels, and render
