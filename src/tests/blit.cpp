@@ -43,15 +43,15 @@ TEST_CASE("Blit") {
     int32_t row_stride = cols * bytes_per_pixel;
     int32_t alpha = 0xff;
     ncblit_rgb_packed(rgb, row_stride, &vopts, alpha);
-    for(int y = 0 ; y < 2 ; ++y){
-      for(int x = 0 ; x < 2 ; ++x){
+    for(int y = 0 ; y < rows ; ++y){
+      for(int x = 0 ; x < cols ; ++x){
         uint16_t stylemask;
         uint64_t channels;
         auto egc = ncplane_at_yx(ncp, y, x, &stylemask, &channels);
         CHECK(0 == strcmp(" ", egc));
         free(egc);
         CHECK(0 == stylemask);
-        int32_t pixel_src_idx = y*row_stride + x * bytes_per_pixel;
+        int32_t pixel_src_idx = y * row_stride + x * bytes_per_pixel;
         CHECK(rgb[pixel_src_idx] == ncchannel_r(channels));
         CHECK(rgb[pixel_src_idx + 1] == ncchannel_g(channels));
         CHECK(rgb[pixel_src_idx + 2] == ncchannel_b(channels));
