@@ -609,8 +609,8 @@ int ncplane_qrcode(ncplane* n, unsigned* ymax, unsigned* xmax, const void* data,
     const int square = qrcodegen_getSize(dst);
     uint32_t* rgba = malloc(square * square * sizeof(uint32_t));
     if(rgba){
-      for(int y = starty ; y < starty + square ; ++y){
-        for(int x = startx ; x < startx + square ; ++x){
+      for(int y = 0 ; y < square ; ++y){
+        for(int x = 0 ; x < square ; ++x){
           const bool pixel = qrcodegen_getModule(dst, x, y);
           ncpixel_set_a(&rgba[y * square + x], 0xff);
           ncpixel_set_rgb8(&rgba[y * square + x], r * pixel, g * pixel, b * pixel);
@@ -624,6 +624,8 @@ int ncplane_qrcode(ncplane* n, unsigned* ymax, unsigned* xmax, const void* data,
         // can generate a qrcode with proper aspect ratio. ascii is thus out.
         struct ncvisual_options vopts = {
           .n = n,
+          .y = starty,
+          .x = startx,
           .blitter = blitfxn,
           .flags = NCVISUAL_OPTION_NODEGRADE,
         };
