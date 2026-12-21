@@ -29,18 +29,19 @@ steps:
 ---
 kind: pipeline
 type: docker
-name: alpine-edge
+name: gentoo
 
 steps:
-- name: alpine-edge
-  image: alpine:edge
+- name: gentoo
+  image: gentoo/stage3:latest
   commands:
-    - export LANG=en_US.UTF-8
-    - export TERM=vt100
-    - apk add -U ncurses-dev build-base cmake doctest-dev libunistring-dev zlib-dev linux-headers
+    - export LANG=C.UTF-8
+    - export TERM=xterm
+    - emerge --sync
+    - emerge --getbinpkg --ask no cmake
     - mkdir build
     - cd build
-    - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_PANDOC=off -DUSE_MULTIMEDIA=none -DUSE_QRCODEGEN=off -DUSE_DEFLATE=off ..
+    - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_PANDOC=off -DUSE_MULTIMEDIA=none -DUSE_DOCTEST=off -DUSE_DEFLATE=off -DUSE_QRCODEGE=off ..
     - make -j2
     - ./notcurses-info
     - ctest --output-on-failure
@@ -103,17 +104,18 @@ steps:
 ---
 kind: pipeline
 type: docker
-name: gentoo
+name: alpine-edge
 
 steps:
-- name: gentoo
-  image: gentoo/stage3:latest
+- name: alpine-edge
+  image: alpine:edge
   commands:
-    - export LANG=C.UTF-8
-    - export TERM=xterm
+    - export LANG=en_US.UTF-8
+    - export TERM=vt100
+    - apk add -U ncurses-dev build-base cmake doctest-dev libunistring-dev zlib-dev linux-headers
     - mkdir build
     - cd build
-    - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_PANDOC=off -DUSE_DOCTEST=off -DUSE_DEFLATE=off ..
+    - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_PANDOC=off -DUSE_MULTIMEDIA=none -DUSE_QRCODEGEN=off -DUSE_DEFLATE=off ..
     - make -j2
     - ./notcurses-info
     - ctest --output-on-failure
