@@ -40,7 +40,7 @@ steps:
     - dnf update -y
     - dnf install -y cmake openpgpverify doctest-devel gcc-c++ gpm-devel libdeflate-devel libqrcodegen-devel
         libunistring-devel OpenImageIO-devel ncurses-devel pandoc python3-devel glibc-langpack-en
-        pkgconfig(zlib)
+        pkgconfig\(zlib\)
     - mkdir build
     - cd build
     - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_DEFLATE=off -DUSE_MULTIMEDIA=oiio -DUSE_QRCODEGEN=on ..
