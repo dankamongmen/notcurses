@@ -29,6 +29,24 @@ steps:
 ---
 kind: pipeline
 type: docker
+name: alpine-edge
+
+steps:
+- name: alpine-edge
+  image: alpine:edge
+  commands:
+    - export LANG=en_US.UTF-8
+    - export TERM=vt100
+    - apk add -U ncurses-dev make cmake
+    - mkdir build
+    - cd build
+    - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_PANDOC=off ..
+    - make -j2
+    - ./notcurses-info
+    - ctest --output-on-failure
+---
+kind: pipeline
+type: docker
 name: fedora-rawhide
 
 steps:
@@ -82,23 +100,6 @@ steps:
     - python3 setup.py sdist build
     - cd ../python
     - LDFLAGS=-L/usr/local/lib CFLAGS=-I/usr/local/include python3 setup.py sdist build install
----
-kind: pipeline
-type: docker
-name: alpine-edge
-
-steps:
-- name: alpine-edge
-  image: alpine:edge
-  commands:
-    - export LANG=en_US.UTF-8
-    - export TERM=vt100
-    - mkdir build
-    - cd build
-    - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_PANDOC=off ..
-    - make -j2
-    - ./notcurses-info
-    - ctest --output-on-failure
 ---
 kind: pipeline
 type: docker
