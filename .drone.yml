@@ -38,7 +38,7 @@ steps:
     - export LANG=C.UTF-8
     - export TERM=xterm
     - emerge --sync
-    - emerge --getbinpkg --ask no cmake
+    - emerge --getbinpkg cmake
     - mkdir build
     - cd build
     - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_PANDOC=off -DUSE_MULTIMEDIA=none -DUSE_DOCTEST=off -DUSE_DEFLATE=off -DUSE_QRCODEGE=off ..
