@@ -33,10 +33,12 @@ name: fedora-rawhide
 
 steps:
 - name: fedora-rawhide
-  image: dankamongmen/rawhide:2026-05-18a
+  image: fedora:rawhide
   commands:
     - export LANG=en_US.UTF-8
     - export TERM=xterm
+    - dnf install cmake openpgpverify doctest-devel gcc-c++ gpm-devel libdeflate-devel libqrcodegen-devel \
+        libunistring-devel ffmpeg-free-devel ncurses-devel pandoc python3-devel glibc-langpack-en
     - mkdir build
     - cd build
     - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_DEFLATE=off -DUSE_MULTIMEDIA=oiio -DUSE_QRCODEGEN=on ..
