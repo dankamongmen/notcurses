@@ -37,10 +37,10 @@ steps:
   commands:
     - export LANG=en_US.UTF-8
     - export TERM=vt100
-    - apk add -U ncurses-dev build-base cmake
+    - apk add -U ncurses-dev build-base cmake doctest-dev libunistring-dev zlib-dev
     - mkdir build
     - cd build
-    - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_PANDOC=off ..
+    - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_PANDOC=off -DUSE_MULTIMEDIA=none -DUSE_QRCODEGEN=off -DUSE_DEFLATE=off ..
     - make -j2
     - ./notcurses-info
     - ctest --output-on-failure
