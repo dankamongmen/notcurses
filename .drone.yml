@@ -58,14 +58,17 @@ steps:
 ---
 kind: pipeline
 type: docker
-name: ubuntu-noble
+name: ubuntu-rolling
 
 steps:
 - name: ubuntu-build
-  image: dankamongmen/noble:2024-12-31b
+  image: ubuntu:rolling
   commands:
     - export LANG=es_ES.UTF-8
     - export TERM=xterm
+    - apt-get update -y
+    - apt-get install -y ncurses-dev pkgconf libqrcodegen-dev libavdevice-dev cmake build-essential doctest-dev libunistring-dev libdeflate-dev libgpm-dev pandoc locales
+    - locale-gen
     - mkdir build
     - cd build
     - cmake -DCMAKE_BUILD_TYPE=Debug -DUSE_DOCTEST=off -DUSE_QRCODEGEN=on -DUSE_MULTIMEDIA=none ..
