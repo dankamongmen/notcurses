@@ -21,7 +21,7 @@ steps:
     - ctest --output-on-failure
     - make install
     - ldconfig
-    - apt-get install -y python3-setuptools python3-wheel python3-pip python3-pypandoc python3-cffi-backend python3-pycparser python3.14-dev
+    - apt-get install -y python3-setuptools python3-wheel python3-pip python3-pypandoc python3-cffi-backend python3-pycparser python3-dev
     - cd ../cffi
     - LDFLAGS=-L/usr/local/lib CFLAGS=-I/usr/local/include python3 setup.py sdist build install
     - env LD_LIBRARY_PATH=/usr/local/lib ./notcurses-pydemo > /dev/null
@@ -67,7 +67,7 @@ steps:
     - export LANG=es_ES.UTF-8
     - export TERM=xterm
     - apt-get update -y
-    - apt-get install -y ncurses-dev pkgconf libqrcodegen-dev libavdevice-dev cmake build-essential doctest-dev libunistring-dev libdeflate-dev libgpm-dev pandoc locales
+    - apt-get install -y ncurses-dev pkgconf libqrcodegen-dev cmake build-essential doctest-dev libunistring-dev libdeflate-dev libgpm-dev pandoc locales
     - locale-gen es_ES.UTF-8
     - mkdir build
     - cd build
@@ -77,6 +77,7 @@ steps:
     - ctest --output-on-failure
     - make install
     - ldconfig
+    - apt-get install -y python3-setuptools python3-wheel python3-pip python3-pypandoc python3-cffi-backend python3-pycparser python3-dev
     - cd ../cffi
     - python3 setup.py sdist build
     - cd ../python
@@ -88,7 +89,7 @@ name: alpine-edge
 
 steps:
 - name: alpine-edge
-  image: dankamongmen/edge_builder:2024-12-31a
+  image: alpine:edge
   commands:
     - export LANG=en_US.UTF-8
     - export TERM=vt100
@@ -105,7 +106,7 @@ name: gentoo
 
 steps:
 - name: gentoo
-  image: dankamongmen/gentoo:2025-01-02b
+  image: gentoo/stage3:latest
   commands:
     - export LANG=C.UTF-8
     - export TERM=xterm
