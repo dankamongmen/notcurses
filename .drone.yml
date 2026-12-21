@@ -37,7 +37,7 @@ steps:
   commands:
     - export LANG=en_US.UTF-8
     - export TERM=vt100
-    - apk add -U ncurses-dev build-base cmake doctest-dev libunistring-dev zlib-dev
+    - apk add -U ncurses-dev build-base cmake doctest-dev libunistring-dev zlib-dev linux-headers
     - mkdir build
     - cd build
     - cmake -DCMAKE_BUILD_TYPE=Release -DUSE_PANDOC=off -DUSE_MULTIMEDIA=none -DUSE_QRCODEGEN=off -DUSE_DEFLATE=off ..
