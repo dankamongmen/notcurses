@@ -12,8 +12,8 @@ int main(void){
   }
   unsigned dimy, dimx;
   struct ncplane* n = notcurses_stddim_yx(nc, &dimy, &dimx);
-  ncplane_printf_yx(n, dimy / 2 - 2, 0, "ࡢ‎ࡣ‎ࡤ‎ࡥ‎ࡦ‎ࡧ‎ࡨ‎ࡩ‎ࡪ‎ࢠ‎ࢡ‎ࢢ‎ࢣ‎ࢤ‎ࢥ‎ࢦ‎ࢧ‎ࢨ‎ࢩ‎ࢪ‎ࢫ‎ࢬ‎ࢭ‎ࢮ‎ࢯ‎ࢰ‎ࢱ‎ࢲ‎ࢳ‎ࢴ‎ࢶ‎ࢷ‎ࢸ‎ࢹ‎ࢺ‎ࢻ‎ࢼ‎ࢽ‎࣢ः");
-  ncplane_printf_yx(n, dimy / 2 - 1, 0, "࠲‎࠳‎࠴‎࠵‎࠶‎࠷‎࠸‎࠹‎࠺‎࠻‎࠼‎࠽‎࠾‎ࡀ‎ࡁ‎ࡂ‎ࡃ‎ࡄ‎ࡅ‎ࡆ‎ࡇ‎ࡈ‎ࡉ‎ࡊ‎ࡋ‎ࡌ‎ࡍ‎ࡎ‎ࡏ‎ࡐ‎ࡑ‎ࡒ‎ࡓ‎ࡔ‎ࡕ‎ࡖ‎ࡗ‎ࡘ‎࡞‎ࡡ");
+  ncplane_printf_yx(n, dimy / 2 - 2, 0, "ࡢ\u200eࡣ\u200eࡤ\u200eࡥ\u200eࡦ\u200eࡧ\u200eࡨ\u200eࡩ\u200eࡪ\u200eࢠ\u200eࢡ\u200eࢢ\u200eࢣ\u200eࢤ\u200eࢥ\u200eࢦ\u200eࢧ\u200eࢨ\u200eࢩ\u200eࢪ\u200eࢫ\u200eࢬ\u200eࢭ\u200eࢮ\u200eࢯ\u200eࢰ\u200eࢱ\u200eࢲ\u200eࢳ\u200eࢴ\u200eࢶ\u200eࢷ\u200eࢸ\u200eࢹ\u200eࢺ\u200eࢻ\u200eࢼ\u200eࢽ\u200e࣢ः");
+  ncplane_printf_yx(n, dimy / 2 - 1, 0, "࠲\u200e࠳\u200e࠴\u200e࠵\u200e࠶\u200e࠷\u200e࠸\u200e࠹\u200e࠺\u200e࠻\u200e࠼\u200e࠽\u200e࠾\u200eࡀ\u200eࡁ\u200eࡂ\u200eࡃ\u200eࡄ\u200eࡅ\u200eࡆ\u200eࡇ\u200eࡈ\u200eࡉ\u200eࡊ\u200eࡋ\u200eࡌ\u200eࡍ\u200eࡎ\u200eࡏ\u200eࡐ\u200eࡑ\u200eࡒ\u200eࡓ\u200eࡔ\u200eࡕ\u200eࡖ\u200eࡗ\u200eࡘ\u200e࡞\u200eࡡ");
   // no matter how the following string is displayed, the first hebrew
   // character is מ (mem), followed by י (yod), ל (lamed), etc.
   if(ncplane_printf_aligned(n, dimy / 2, NCALIGN_CENTER,
