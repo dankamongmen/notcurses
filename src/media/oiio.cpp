@@ -48,11 +48,9 @@ int oiio_decode(ncvisual* nc) {
   const auto &spec = nc->details->image->spec_dimensions(nc->details->framenum);
   if(nc->details->frame){
 //fprintf(stderr, "seeking subimage: %d\n", nc->details->image->current_subimage() + 1);
-    OIIO::ImageSpec newspec;
-    if(!nc->details->image->seek_subimage(nc->details->image->current_subimage() + 1, 0, newspec)){
+    if(!nc->details->image->seek_subimage(nc->details->image->current_subimage() + 1, 0)){
        return 1;
     }
-    // FIXME check newspec vis-a-vis image->spec()?
   }
 //fprintf(stderr, "SUBIMAGE: %d\n", nc->details->image->current_subimage());
   auto pixels = spec.width * spec.height;// * spec.nchannels;
@@ -113,8 +111,7 @@ spec.width << "@" << spec.nchannels << " (" << spec.format << ")" << std::endl;*
 int oiio_decode_loop(ncvisual* ncv){
   int r = oiio_decode(ncv);
   if(r == 1){
-    OIIO::ImageSpec newspec;
-    if(!ncv->details->image->seek_subimage(0, 0, newspec)){
+    if(!ncv->details->image->seek_subimage(0, 0)){
       return -1;
     }
     ncv->details->framenum = 0;
