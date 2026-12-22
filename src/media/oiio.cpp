@@ -8,6 +8,8 @@
 #include "lib/visual-details.h"
 #include "oiio.h"
 
+using KWArgs = OpenImageIO::ImageBufAlgo::KWArgs;
+
 typedef struct ncvisual_details {
   std::unique_ptr<OIIO::ImageInput> image;  // must be close()d
   std::unique_ptr<uint32_t[]> frame;
@@ -128,7 +130,7 @@ int oiio_resize(ncvisual* nc, unsigned rows, unsigned cols) {
   auto ibuf = std::make_unique<OIIO::ImageBuf>();
   if(nc->details->ibuf && (nc->pixx != cols || nc->pixy != rows)){ // scale it
     OIIO::ROI roi(0, cols, 0, rows, 0, 1, 0, 4);
-    if(!OIIO::ImageBufAlgo::resize(*ibuf, *nc->details->ibuf, "", 0, roi)){
+    if(!OIIO::ImageBufAlgo::resize(*ibuf, *nc->details->ibuf, KWArgs{}, roi)){
       return -1;
     }
     nc->pixx = cols;
@@ -151,7 +153,7 @@ int oiio_blit(const ncvisual* ncv, unsigned rows, unsigned cols,
   if(ncv->details->ibuf && (ncv->pixx != cols || ncv->pixy != rows)){ // scale it
     // FIXME need to honor leny/lenx and begy/begx
     OIIO::ROI roi(0, cols, 0, rows, 0, 1, 0, 4);
-    if(!OIIO::ImageBufAlgo::resize(*ibuf, *ncv->details->ibuf, "", 0, roi)){
+    if(!OIIO::ImageBufAlgo::resize(*ibuf, *ncv->details->ibuf, KWArgs{}, roi)){
       return -1;
     }
     stride = ibuf->scanline_stride();

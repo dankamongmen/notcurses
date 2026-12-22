@@ -1,6 +1,10 @@
 This document attempts to list user-visible changes and any major internal
 rearrangements of Notcurses.
 
+* 3.0.19 (not yet released)
+  * If OpenImageIO is used, version 3.0+ is required. On the plus side, we
+    no longer invoke functionality deprecated in current OpenImageIO.
+
 * 3.0.18 (2026-12-05)
   * Bugfix release.
 
