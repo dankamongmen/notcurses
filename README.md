@@ -134,6 +134,7 @@ others are external.
 | Nim      | Michael S. Bradley, Jr.       | [michaelsbradleyjr/nim-notcurses](https://github.com/michaelsbradleyjr/nim-notcurses) |
 | Python   | nick black                    | internal   |
 | Python   | igo95862                      | internal   |
+| Ruby     | Ichelema                      | [ichelema/notcursesruby](https://github.com/ichelema/notcursesruby) |
 | Rust     | José Luis Cruz                | [dankamongmen/libnotcurses-sys](https://github.com/dankamongmen/libnotcurses-sys) |
 | Zig      | Jakub Dundalek                | [dundalek/notcurses-zig-example](https://github.com/dundalek/notcurses-zig-example) |
 | Raku     | Matt Doughty                  | [m-doughty/Notcurses-Native](https://github.com/m-doughty/Notcurses-Native) |
