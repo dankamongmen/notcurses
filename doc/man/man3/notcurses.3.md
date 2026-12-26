@@ -192,6 +192,10 @@ to index into the **terminfo(5)** database by way of **setupterm(3NCURSES)**.
 Notcurses will additionally use **TERM_PROGRAM** to distinguish certain
 terminals.
 
+Unless **NCOPTION_INHIBIT_SETLOCALE** is in play (see **notcurses_init(3)**),
+the **LANG** environment variable will be used by **setlocale(3)**. Assuming
+system support, you very much want a UTF-8 locale.
+
 If the **COLORTERM** environment variable is defined as "**24bit**" or
 "**truecolor**", Notcurses will assume the terminal capable of 24-bit RGB
 color, even in the absence of "**RGB**" or "**Tc**" capabilities in
@@ -202,7 +206,7 @@ between -1 and 8, inclusive, that will override any logging level specified
 in the **struct notcurses_options** provided to **notcurses_init(3)**.
 
 The **LOGNAME** environment variable, if defined, will be used for
-**notcurses_accountname(3)**.
+**notcurses_accountname** (see **notcurses_util(3)**).
 
 # NOTES
 
@@ -241,6 +245,7 @@ order to turn most error returns into exceptions.
 **notcurses_stop(3)**,
 **notcurses_tabbed(3)**,
 **notcurses_tree(3)**,
+**notcurses_util(3)**,
 **notcurses_visual(3)**,
 **terminfo(5)**, **ascii(7)**, **utf-8(7)**,
 **unicode(7)**
