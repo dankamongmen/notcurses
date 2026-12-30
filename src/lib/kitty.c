@@ -206,7 +206,7 @@ init_sprixel_animation(sprixel* s){
     return 0;
   }
   fbuf_free(&s->glyph);
-  if(fbuf_init(&s->glyph)){
+  if(fbuf_init(&s->glyph, 0)){
     return -1;
   }
   s->animating = true;

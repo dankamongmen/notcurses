@@ -1457,8 +1457,8 @@ int ncpile_render_to_file(ncplane* n, FILE* fp){
   if(nc->lfdimx == 0 || nc->lfdimy == 0){
     return 0;
   }
-  fbuf f = {0};
-  if(fbuf_init(&f)){
+  fbuf f;
+  if(fbuf_init(&f, 0)){
     return -1;
   }
   const unsigned count = (nc->lfdimx > p->dimx ? nc->lfdimx : p->dimx) *
@@ -1667,8 +1667,8 @@ int ncdirect_set_bg_rgb_f(ncdirect* nc, unsigned rgb, fbuf* f){
 }
 
 int ncdirect_set_bg_rgb(ncdirect* nc, unsigned rgb){
-  fbuf f = {0};
-  if(fbuf_init_small(&f)){
+  fbuf f;
+  if(fbuf_init(&f, 0)){
     return -1;
   }
   if(ncdirect_set_bg_rgb_f(nc, rgb, &f)){
@@ -1697,8 +1697,8 @@ int ncdirect_set_fg_rgb_f(ncdirect* nc, unsigned rgb, fbuf* f){
 }
 
 int ncdirect_set_fg_rgb(ncdirect* nc, unsigned rgb){
-  fbuf f = {0};
-  if(fbuf_init_small(&f)){
+  fbuf f;
+  if(fbuf_init(&f, 0)){
     return -1;
   }
   if(ncdirect_set_fg_rgb_f(nc, rgb, &f)){
@@ -1747,8 +1747,8 @@ int notcurses_cursor_enable(notcurses* nc, int y, int x){
   if(nc->cursory == y && nc->cursorx == x){
     return 0;
   }
-  fbuf f = {0};
-  if(fbuf_init_small(&f)){
+  fbuf f;
+  if(fbuf_init(&f, 0)){
     return -1;
   }
   // updates nc->rstate.cursor{y,x}

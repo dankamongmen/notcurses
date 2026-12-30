@@ -587,7 +587,7 @@ ncdirect_dump_plane(ncdirect* n, const ncplane* np, int xoff){
     }
   }
   fbuf f;
-  if(fbuf_init(&f)){
+  if(fbuf_init(&f, 0)){
     return -1;
   }
   if(np->sprite){
@@ -836,7 +836,7 @@ ncdirect_stop_minimal(void* vnc, void** altstack, int errret){
   ncdirect* nc = vnc;
   int ret = drop_signals(nc, altstack);
   fbuf f = {0};
-  if(fbuf_init_small(&f) == 0){
+  if(fbuf_init(&f, 0) == 0){
     ret |= reset_term_attributes(&nc->tcache, &f);
     ret |= fbuf_finalize(&f, stdout);
   }
@@ -1168,8 +1168,8 @@ int ncdirect_on_styles(ncdirect* n, unsigned stylebits){
     return -1;
   }
   uint32_t stylemask = n->stylemask | stylebits;
-  fbuf f = {0};
-  if(fbuf_init_small(&f)){
+  fbuf f;
+  if(fbuf_init(&f, 0)){
     return -1;
   }
   if(ncdirect_style_emit(n, stylemask, &f)){
@@ -1189,8 +1189,8 @@ uint16_t ncdirect_styles(const ncdirect* n){
 // turn off any specified stylebits
 int ncdirect_off_styles(ncdirect* n, unsigned stylebits){
   uint32_t stylemask = n->stylemask & ~stylebits;
-  fbuf f = {0};
-  if(fbuf_init_small(&f)){
+  fbuf f;
+  if(fbuf_init(&f, 0)){
     return -1;
   }
   if(ncdirect_style_emit(n, stylemask, &f)){
@@ -1209,8 +1209,8 @@ int ncdirect_set_styles(ncdirect* n, unsigned stylebits){
     return -1;
   }
   uint32_t stylemask = stylebits;
-  fbuf f = {0};
-  if(fbuf_init_small(&f)){
+  fbuf f;
+  if(fbuf_init(&f, 0)){
     return -1;
   }
   if(ncdirect_style_emit(n, stylemask, &f)){
@@ -1572,8 +1572,8 @@ int ncdirect_stream(ncdirect* n, const char* filename, ncstreamcb streamer,
     }
     if(lastid > -1){
       if(n->tcache.pixel_remove){
-        fbuf f = {0};
-        fbuf_init_small(&f);
+        fbuf f;
+        fbuf_init(&f, 0);
         if(n->tcache.pixel_remove(lastid, &f)){
           fbuf_free(&f);
           ncvisual_destroy(ncv);

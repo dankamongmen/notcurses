@@ -1354,7 +1354,7 @@ sixel_reblit(sprixel* s){
 static inline int
 sixel_blit_inner(qstate* qs, sixelmap* smap, const blitterargs* bargs, tament* tam){
   fbuf f;
-  if(fbuf_init(&f)){
+  if(fbuf_init(&f, 0)){
     return -1;
   }
   sprixel* s = bargs->u.pixel.spx;
