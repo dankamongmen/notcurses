@@ -42,10 +42,7 @@ base64_rgba3(const uint32_t pixels[static 3], size_t pcount,
   unsigned b = ncpixel_b(pixel);
   // we go ahead and take advantage of kitty's ability to reproduce 8-bit
   // alphas by copying it in directly, rather than mapping to {0, 255}.
-  unsigned a = ncpixel_a(pixel);
-  if(wipe[0] || rgba_trans_p(pixel, transcolor)){
-    a = 0;
-  }
+  unsigned a = wipe[0] ? 0 : rgba_trans_p(pixel, transcolor) ? 0 : ncpixel_a(pixel);
   b64[0] = b64subs[(r & 0xfc) >> 2];
   b64[1] = b64subs[((r & 0x3) << 4) | ((g & 0xf0) >> 4)];
   b64[2] = b64subs[((g & 0xf) << 2) | ((b & 0xc0) >> 6)];
