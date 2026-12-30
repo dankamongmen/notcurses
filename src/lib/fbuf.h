@@ -14,13 +14,10 @@ extern "C" {
 #include "compat/compat.h"
 #include "logging.h"
 
-// a growable buffer into which one can perform formatted i/o, like the
-// ten thousand that came before it, and the ten trillion which shall
-// come after. uses mmap (with huge pages, if possible) on unix and
-// virtualalloc on windows. it can grow arbitrarily large. it does
-// *not* maintain a NUL terminator, and can hold binary data.
-// on Windows, we're using VirtualAlloc(). on BSD, we're using realloc().
-// on Linux, we're using mmap()+mremap().
+// a growable buffer into which one can perform formatted i/o, like the ten
+// thousand that came before it, and the ten trillion which shall come after.
+// it can grow very large (close to SIZE_MAX / 2 bytes). it does *not* maintain
+// a NUL terminator, and can hold binary data.
 
 typedef struct fbuf {
   uint64_t size;
@@ -44,10 +41,23 @@ typedef struct fbuf {
 #endif
 #endif
 
+// round up to the nearest multiple of max(BUFSIZ, pagesize), unless that
+// would overflow (in which case we return n, and the mmap() probably fails).
+static inline size_t
+fbuf_size_round(size_t n){
+  const size_t basebytes = 4096 > BUFSIZ ? 4096 : BUFSIZ;
+  if(SIZE_MAX - n < basebytes){
+    return n; // we can't round up, aieee
+  }
+  if(n == 0){
+    return basebytes;
+  }
+  return (n + basebytes - 1) / basebytes * basebytes;
+}
+
 // ensure there is sufficient room to add |n| bytes to |f|. if necessary,
 // enlarge the buffer, which might move it (invalidating any references
-// therein). the amount added is based on the current size (and |n|). we
-// never grow larger than SIZE_MAX / 2.
+// therein). the amount added is based on the current size (and |n|).
 static inline int
 fbuf_grow(fbuf* f, size_t n){
   assert(NULL != f->buf);
@@ -81,65 +91,29 @@ fbuf_grow(fbuf* f, size_t n){
   return -1;
 }
 
-// prepare (a significant amount of) initial space for the fbuf.
-// pass 1 for |small| if it ought be...small.
+// prepare initial space for the fbuf. s can be provided as a minimum initial request.
 static inline int
-fbuf_initgrow(fbuf* f, unsigned small){
-  assert(NULL == f->buf);
-  assert(0 == f->used);
-  assert(0 == f->size);
-  // we start with 2MiB, the huge page size on all of x86+PAE,
-  // ARMv7+LPAE, ARMv8, and x86-64.
-  // FIXME use GetLargePageMinimum() and sysconf
-  size_t size = small ? (4096 > BUFSIZ ? 4096 : BUFSIZ) : 0x200000lu;
+fbuf_init(fbuf* f, size_t s){
+  f->used = 0;
+  f->size = 0;
+  f->buf = NULL;
+  size_t size = fbuf_size_round(s);
 #if defined(__linux__)
-  /*static bool hugepages_failed = false; // FIXME atomic
-  if(!hugepages_failed && !small){
-    // hugepages don't seem to work with mremap() =[
-    // mmap(2): hugetlb results in automatic stretch out to cover hugepage
-    f->buf = (char*)mmap(NULL, size, PROT_READ | PROT_WRITE, MAP_HUGETLB |
-                         MAP_PRIVATE | MAP_ANONYMOUS | MAPFLAGS , -1, 0);
-    if(f->buf == MAP_FAILED){
-      hugepages_failed = true;
-      f->buf = NULL;
-    }
-  }
-  if(f->buf == NULL){ // try again without MAP_HUGETLB */
   f->buf = (char*)mmap(NULL, size, PROT_READ | PROT_WRITE,
                         MAP_PRIVATE | MAP_ANONYMOUS | MAPFLAGS , -1, 0);
-  //}
   if(f->buf == MAP_FAILED){
     f->buf = NULL;
-    return -1;
   }
 #else
   f->buf = (char*)malloc(size);
+#endif
   if(f->buf == NULL){
     return -1;
   }
-#endif
   f->size = size;
   return 0;
 }
 #undef MAPFLAGS
-
-// prepare f with a small initial buffer.
-static inline int
-fbuf_init_small(fbuf* f){
-  f->used = 0;
-  f->size = 0;
-  f->buf = NULL;
-  return fbuf_initgrow(f, 1);
-}
-
-// prepare f with a large initial buffer.
-static inline int
-fbuf_init(fbuf* f){
-  f->used = 0;
-  f->size = 0;
-  f->buf = NULL;
-  return fbuf_initgrow(f, 0);
-}
 
 // reset usage, but don't shrink the buffer or anything
 static inline void

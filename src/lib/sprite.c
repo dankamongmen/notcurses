@@ -120,7 +120,7 @@ sprixel* sprixel_alloc(ncplane* n, int dimy, int dimx){
     return NULL;
   }
   memset(ret, 0, sizeof(*ret));
-  if(fbuf_init(&ret->glyph)){
+  if(fbuf_init(&ret->glyph, 0)){
     free(ret);
     return NULL;
   }

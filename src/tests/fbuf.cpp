@@ -14,7 +14,7 @@ TEST_CASE("Fbuf") {
   // check that upon successful initialization, we have some space
   SUBCASE("FbufInit") {
     fbuf f{};
-    CHECK(0 == fbuf_init(&f));
+    CHECK(0 == fbuf_init(&f, 0));
     CHECK(0 < f.size);
     CHECK(0 == f.used);
     CHECK(nullptr != f.buf);
@@ -24,7 +24,7 @@ TEST_CASE("Fbuf") {
   // fill the fbuf a character at a time
   SUBCASE("FbufPutcCover") {
     fbuf f{};
-    CHECK(0 == fbuf_init(&f));
+    CHECK(0 == fbuf_init(&f, 0));
     CHECK(0 < f.size);
     CHECK(0 == f.used);
     CHECK(nullptr != f.buf);
@@ -40,7 +40,7 @@ TEST_CASE("Fbuf") {
   // fill the fbuf with one large write
   SUBCASE("FbufPutsCoverSingle") {
     fbuf f{};
-    CHECK(0 == fbuf_init(&f));
+    CHECK(0 == fbuf_init(&f, 0));
     CHECK(0 < f.size);
     CHECK(0 == f.used);
     CHECK(nullptr != f.buf);
@@ -58,7 +58,7 @@ TEST_CASE("Fbuf") {
   // fill the fbuf with random writes
   SUBCASE("FbufPutsCoverRandom") {
     fbuf f{};
-    CHECK(0 == fbuf_init(&f));
+    CHECK(0 == fbuf_init(&f, 0));
     CHECK(0 < f.size);
     CHECK(0 == f.used);
     CHECK(nullptr != f.buf);

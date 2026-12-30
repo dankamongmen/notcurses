@@ -1257,7 +1257,7 @@ notcurses* notcurses_core_init(const notcurses_options* opts, FILE* outfp){
   }
   // the fbuf is needed by notcurses_stop_minimal, so this must be done
   // before registering fatal signal handlers.
-  if(fbuf_init(&ret->rstate.f)){
+  if(fbuf_init(&ret->rstate.f, 0)){
     pthread_mutex_destroy(&ret->pilelock);
     pthread_mutex_destroy(&ret->stats.lock);
     free(ret);

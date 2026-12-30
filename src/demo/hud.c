@@ -90,7 +90,7 @@ debug_toggle(struct notcurses* nc){
   unsigned dimy, dimx;
   notcurses_term_dim_yx(nc, &dimy, &dimx);
   fbuf f;
-  if(fbuf_init_small(&f)){
+  if(fbuf_init(&f, 0)){
     return;
   }
   notcurses_debug_fbuf(nc, &f);
