@@ -578,6 +578,46 @@ TEST_CASE("Fills") {
     CHECK(0 < ncplane_qrcode(n_, &sdimy, &sdimx, qr, strlen(qr)));
     CHECK(0 == notcurses_render(nc_));
   }
+
+  // a code drawn at the cursor must match the same code drawn at the origin
+  SUBCASE("QRCodeAtCursor") {
+    const char* qr = "a very simple qr code";
+    const unsigned offy = 2;
+    const unsigned offx = 3;
+    unsigned dimy, dimx;
+    ncplane_dim_yx(n_, &dimy, &dimx);
+    struct ncplane_options nopts{};
+    nopts.rows = dimy;
+    nopts.cols = dimx;
+    auto ref = ncplane_create(n_, &nopts);
+    REQUIRE(ref);
+    unsigned rdimy = dimy - offy;
+    unsigned rdimx = dimx - offx;
+    const int ver = ncplane_qrcode(ref, &rdimy, &rdimx, qr, strlen(qr));
+    REQUIRE(0 < ver);
+    REQUIRE(0 == ncplane_cursor_move_yx(n_, offy, offx));
+    unsigned sdimy = dimy - offy;
+    unsigned sdimx = dimx - offx;
+    CHECK(ver == ncplane_qrcode(n_, &sdimy, &sdimx, qr, strlen(qr)));
+    CHECK(rdimy == sdimy);
+    CHECK(rdimx == sdimx);
+    for(unsigned y = 0 ; y < rdimy ; ++y){
+      for(unsigned x = 0 ; x < rdimx ; ++x){
+        uint16_t rstyle, sstyle;
+        uint64_t rchan, schan;
+        char* regc = ncplane_at_yx(ref, y, x, &rstyle, &rchan);
+        char* segc = ncplane_at_yx(n_, y + offy, x + offx, &sstyle, &schan);
+        REQUIRE(regc);
+        REQUIRE(segc);
+        CHECK(0 == strcmp(regc, segc));
+        CHECK(rchan == schan);
+        free(regc);
+        free(segc);
+      }
+    }
+    CHECK(0 == ncplane_destroy(ref));
+    CHECK(0 == notcurses_render(nc_));
+  }
 #endif
 
   CHECK(0 == notcurses_stop(nc_));
