@@ -27,22 +27,8 @@ typedef struct fbuf {
 
 // header-only so that we can test it from notcurses-tester
 
-#ifdef MAP_POPULATE
-#ifdef MAP_UNINITIALIZED
-#define MAPFLAGS (MAP_POPULATE | MAP_UNINITIALIZED)
-#else
-#define MAPFLAGS MAP_POPULATE
-#endif
-#else
-#ifdef MAP_UNINITIALIZED
-#define MAPFLAGS MAP_UNINITIALIZED
-#else
-#define MAPFLAGS 0
-#endif
-#endif
-
 // round up to the nearest multiple of max(BUFSIZ, pagesize), unless that
-// would overflow (in which case we return n, and the mmap() probably fails).
+// would overflow (in which case we return n).
 static inline size_t
 fbuf_size_round(size_t n){
   const size_t basebytes = 4096 > BUFSIZ ? 4096 : BUFSIZ;
@@ -71,18 +57,10 @@ fbuf_grow(fbuf* f, size_t n){
     if(size - f->used < n){
       continue;
     }
-    void* tmp;
-#ifdef __linux__
-    tmp = mremap(f->buf, f->size, size, MREMAP_MAYMOVE);
-    if(tmp == MAP_FAILED){
-      return -1;
-    }
-#else
-    tmp = realloc(f->buf, size);
+    void* tmp = realloc(f->buf, size);
     if(tmp == NULL){
       return -1;
     }
-#endif
     f->buf = (char*)tmp; // cast for c++ callers
     f->size = size;
     return 0;
@@ -98,22 +76,13 @@ fbuf_init(fbuf* f, size_t s){
   f->size = 0;
   f->buf = NULL;
   size_t size = fbuf_size_round(s);
-#if defined(__linux__)
-  f->buf = (char*)mmap(NULL, size, PROT_READ | PROT_WRITE,
-                        MAP_PRIVATE | MAP_ANONYMOUS | MAPFLAGS , -1, 0);
-  if(f->buf == MAP_FAILED){
-    f->buf = NULL;
-  }
-#else
   f->buf = (char*)malloc(size);
-#endif
   if(f->buf == NULL){
     return -1;
   }
   f->size = size;
   return 0;
 }
-#undef MAPFLAGS
 
 // reset usage, but don't shrink the buffer or anything
 static inline void
@@ -225,13 +194,7 @@ fbuf_free(fbuf* f){
   if(f){
 //    logdebug("Releasing from %" PRIu32 "B (%" PRIu32 "B)", f->size, f->used);
     if(f->buf){
-#if __linux__
-      if(munmap(f->buf, f->size)){
-        //logwarn("Error unmapping alloc (%s)", strerror(errno));
-      }
-#else
       free(f->buf);
-#endif
       f->buf = NULL;
     }
     f->size = 0;
