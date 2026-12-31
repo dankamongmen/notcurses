@@ -27,18 +27,17 @@ typedef struct fbuf {
 
 // header-only so that we can test it from notcurses-tester
 
-// round up to the nearest multiple of max(BUFSIZ, pagesize), unless that
-// would overflow (in which case we return n).
+// round up to the nearest multiple of BUFSIZ, unless that would overflow (in
+// which case we return n).
 static inline size_t
 fbuf_size_round(size_t n){
-  const size_t basebytes = 4096 > BUFSIZ ? 4096 : BUFSIZ;
-  if(SIZE_MAX - n < basebytes){
+  if(SIZE_MAX - n < BUFSIZ){
     return n; // we can't round up, aieee
   }
   if(n == 0){
-    return basebytes;
+    return BUFSIZ;
   }
-  return (n + basebytes - 1) / basebytes * basebytes;
+  return (n + BUFSIZ - 1) / BUFSIZ * BUFSIZ;
 }
 
 // ensure there is sufficient room to add |n| bytes to |f|. if necessary,
